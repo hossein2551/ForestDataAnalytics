@@ -1,0 +1,17 @@
+{
+  "name": "Forest Analytics",
+  "dataColors": [
+    "#164D36",
+    "#36855B",
+    "#80AE87",
+    "#D2A85C",
+    "#476D78",
+    "#8B6B4A"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#20392B",
+  "tableAccent": "#36855B",
+  "good": "#36855B",
+  "neutral": "#D2A85C",
+  "bad": "#B94A48"
+}
