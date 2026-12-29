@@ -1,3 +1,5 @@
+[![CI](https://github.com/hossein2551/ForestDataAnalytics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hossein2551/ForestDataAnalytics/actions/workflows/ci.yml)
+
 # ForestDataAnalytics
 
 An end-to-end analytics engineering project for the forestry
@@ -146,3 +148,25 @@ for the proposed cloud architecture and acceptance criteria.
 ![Data Quality](docs/screenshots/data-quality.png)
 
 All dashboard values are based on synthetic demonstration data.
+
+## Continuous Integration
+
+GitHub Actions automatically validates the project on pushes
+and pull requests.
+
+The CI workflow includes:
+
+- Python 3.12 and locked dependencies with uv.
+- Python code quality checks using Ruff.
+- Seven automated Python unit tests.
+- An isolated SQL Server 2025 Docker container.
+- Automated Bronze, Silver and Gold pipeline execution.
+- Nine SQL verification tests per batch.
+- Two consecutive batch executions to validate repeatability.
+- Temporary database credentials and automatic container cleanup.
+
+The first successful CI run completed in 49 seconds,
+with all seven Python tests and all 18 SQL test executions passing.
+
+Power BI report rendering and Microsoft Fabric deployment
+are not included in the CI workflow.
