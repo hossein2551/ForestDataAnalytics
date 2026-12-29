@@ -4,17 +4,11 @@ from pathlib import Path
 
 import pyodbc
 
+from db_config import build_connection_string
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "generated"
 
-CONNECTION_STRING = (
-    "DRIVER={ODBC Driver 18 for SQL Server};"
-    "SERVER=localhost;"
-    "DATABASE=ForestAnalyticsDW;"
-    "Trusted_Connection=yes;"
-    "Encrypt=yes;"
-    "TrustServerCertificate=yes;"
-)
 
 SOURCES = [
     (
@@ -41,7 +35,7 @@ SOURCES = [
 
 def ingest():
     run_id = str(uuid.uuid4())
-    connection = pyodbc.connect(CONNECTION_STRING)
+    connection = pyodbc.connect(build_connection_string())
 
     try:
         cursor = connection.cursor()
